@@ -67,7 +67,12 @@ jobs:
           export NDK_HOME="$ANDROID_NDK_LATEST_HOME"
           npx tauri android init --ci
           npx tauri icon src-tauri/icon.svg
-          npx tauri android build --debug --apk --target aarch64
+          # Maven a veces responde 429; se reintenta
+          for i in 1 2 3; do
+            npx tauri android build --debug --apk --target aarch64 && break
+            [ "$i" = 3 ] && exit 1
+            sleep 60
+          done
           mkdir out
           cp "$(find src-tauri/gen/android -name '*.apk' | head -1)" out/cuanto-me-conoces-android-arm64.apk
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
