@@ -1,4 +1,5 @@
-# Etiqueta vX.Y.Z: compila todo y deja una versión en borrador.
+# Etiqueta vX.Y.Z: compila todo y adjunta los instaladores a esa versión
+# (si no existe, la deja en borrador).
 # A mano (workflow_dispatch): solo compila y guarda los instaladores en la ejecución.
 name: Instaladores
 on:
@@ -90,6 +91,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          mapfile -d '' files < <(find dist -type f -print0)
-          (cd dist && find . -type f ! -name SHA256SUMS -exec sha256sum {} +) > SHA256SUMS
-          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --title "$TAG" --generate-notes "${files[@]}" SHA256SUMS
+          cd dist
+          find . -mindepth 2 -type f -exec mv -t . {} +
+          find . -mindepth 1 -type d -empty -delete
+          for f in *\ *; do [ -e "$f" ] && mv "$f" "${f// /-}"; done
+          sha256sum -- * > ../SHA256SUMS
+          # Si la versión se creó desde la web de GitHub, solo se adjuntan los archivos
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --title "$TAG" --generate-notes
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber -- * ../SHA256SUMS
