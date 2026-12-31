@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>¿Cuánto me conoces?</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d63420">
+<link rel="stylesheet" href="styles.css">
+</head><body class="d-me">
+<main id="home">
+<div class="top"><button id="how" data-t="how">Cómo se juega</button><span class="lang"></span></div>
+<div id="fan" aria-hidden="true"></div>
+<h1 data-t="title">¿Cuánto me conoces?</h1>
+<p data-t="intro">Un celular, varios amigos. Lee tu carta, escucha las respuestas y dásela a quien acierte.</p>
+<button class="go" id="resume" data-t="resume" hidden>Continuar la partida</button>
+<section class="panel"><h2 data-t="whoPlays">¿Quiénes juegan?</h2>
+<form id="addf"><input id="pname" maxlength="16" autocomplete="off" enterkeyhint="done" data-ph="name"><button class="dk" data-t="add">Agregar</button></form>
+<div class="chips" id="names"></div><p id="msg" class="note" role="status"></p></section>
+<section class="panel"><h2 data-t="decks">Mazos</h2><p class="note" data-t="decksNote">Toca un mazo para incluirlo o quitarlo.</p><div id="decks"></div></section>
+<section class="panel"><h2 data-t="toWin">Cartas para ganar</h2><div class="seg" id="goal"></div>
+<p class="note" data-t="goalNote">Al llegar a la meta se termina la vuelta, para que todos lean la misma cantidad de cartas.</p></section>
+<div class="links"><button class="ln" id="own" data-t="own">Escribir cartas propias</button><button class="ln" id="album" data-t="album" hidden>Abrir el anecdotario</button></div>
+<div class="foot"><button class="go" id="start"></button></div>
+</main>
+
+<main id="play" hidden>
+<div class="top"><button id="menu" data-t="score">Marcador</button><span id="info"></span><span class="lang"></span></div>
+<section id="pass"></section><section id="ask" hidden></section>
+</main>
+
+<main id="end" hidden>
+<div class="top"><span class="lang"></span></div>
+<div class="crown" id="crown"></div><h1 id="wint" tabindex="-1"></h1>
+<section class="panel"><h2 data-t="won">Cartas ganadas</h2><p class="note" data-t="tapName">Toca un nombre para ver sus cartas.</p><div id="rank"></div></section>
+<section class="panel" id="bondbox"><h2 data-t="bonds">Quién conoce más a quién</h2><div id="bonds"></div></section>
+<section class="panel" id="talebox"><h2 data-t="best">La anécdota de la noche</h2><p class="note" data-t="bestNote">Voten entre todos y toquen la mejor.</p><div id="tales"></div></section>
+<section class="panel"><h2 data-t="ritual">Antes de guardar el celular</h2><p data-t="ritualNote">Cada persona elige una carta de esta noche y cuenta la historia que hay detrás.</p></section>
+<button class="ln" id="fresh" data-t="fresh">Nueva partida</button>
+<button class="ln" id="undoEnd" data-t="undoLast" hidden>Deshacer el último punto</button>
+<div class="foot"><button class="go" id="more" data-t="more">Seguir jugando</button></div>
+<div id="conf" aria-hidden="true"></div>
+</main>
+
+<dialog id="dlg"><div id="dbody"></div><button class="dk" id="dclose">Cerrar</button></dialog>
+<script type="module" src="app.js"></script>
+</body></html>
