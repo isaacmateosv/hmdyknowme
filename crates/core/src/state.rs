@@ -17,6 +17,8 @@ pub struct Save {
     pub goal: Option<usize>,
     pub used: HashSet<CardId>,
     pub own: Vec<OwnCard>,
+    /// Cartas descargadas del repositorio.
+    pub extra: Vec<ExtraCard>,
     pub tales: Vec<Tale>,
     pub next_id: u64,
     pub game: Option<Game>,
@@ -32,6 +34,7 @@ impl Default for Save {
             goal: Some(5),
             used: HashSet::new(),
             own: vec![],
+            extra: vec![],
             tales: vec![],
             next_id: 1,
             game: None,
@@ -45,12 +48,23 @@ pub struct OwnCard {
     pub text: String,
 }
 
-/// El texto propio viaja con la carta para que sobreviva si alguien la borra.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct ExtraCard {
+    pub id: u64,
+    pub deck: DeckId,
+    pub es: String,
+    pub en: String,
+}
+
+/// El texto propio y el nombre mencionado viajan con la carta para que no
+/// cambien si alguien borra la carta o deja la partida.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Card {
     pub id: CardId,
     pub own_text: Option<String>,
+    #[serde(default)]
+    pub friend: Option<String>,
 }
 
 /// Una anécdota del anecdotario.

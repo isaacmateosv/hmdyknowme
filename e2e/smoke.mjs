@@ -79,6 +79,18 @@ try {
   await click('[data-g="3"]');
   await click('#start');
 
+  await click('#play #menu');
+  await click('#dbody [data-a=home]');
+  await click('#own');
+  await js(`document.getElementById('oq').value=arguments[0]`, '¿Uno?\n¿Dos?');
+  await click('#ownf button');
+  assert.equal(await js(`return document.querySelectorAll('#dbody li').length`), 2, 'pegar una lista');
+  await click('#dclose');
+  await click('#update');
+  await until(async () => !(await js(`return document.getElementById('update').disabled`)), 'respuesta al buscar cartas');
+  console.log('buscar cartas:', await text('#umsg'));
+  await click('#resume');
+
   let rounds = 0, tales = 0;
   while (!(await seen('#end')) && rounds < 40) {
     await click('[data-a=open]');

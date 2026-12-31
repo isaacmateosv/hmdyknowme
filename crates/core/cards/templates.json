@@ -1,0 +1,557 @@
+{
+  "slots": {
+    "place": [
+      {
+        "es": "un aeropuerto",
+        "en": "at an airport"
+      },
+      {
+        "es": "un supermercado a medianoche",
+        "en": "in a supermarket at midnight"
+      },
+      {
+        "es": "un ascensor",
+        "en": "in an elevator"
+      },
+      {
+        "es": "una boda de desconocidos",
+        "en": "at a stranger's wedding"
+      },
+      {
+        "es": "un museo",
+        "en": "in a museum"
+      },
+      {
+        "es": "una isla desierta",
+        "en": "on a desert island"
+      },
+      {
+        "es": "un zoológico",
+        "en": "at a zoo"
+      },
+      {
+        "es": "una biblioteca",
+        "en": "in a library"
+      },
+      {
+        "es": "un tren nocturno",
+        "en": "on a night train"
+      },
+      {
+        "es": "un parque de diversiones",
+        "en": "at an amusement park"
+      },
+      {
+        "es": "una granja",
+        "en": "on a farm"
+      },
+      {
+        "es": "un hotel embrujado",
+        "en": "in a haunted hotel"
+      }
+    ],
+    "thing": [
+      {
+        "es": "una piñata",
+        "en": "a piñata"
+      },
+      {
+        "es": "un paraguas roto",
+        "en": "a broken umbrella"
+      },
+      {
+        "es": "una trompeta",
+        "en": "a trumpet"
+      },
+      {
+        "es": "veinte globos",
+        "en": "twenty balloons"
+      },
+      {
+        "es": "una sandía",
+        "en": "a watermelon"
+      },
+      {
+        "es": "un megáfono",
+        "en": "a megaphone"
+      },
+      {
+        "es": "un disfraz de dinosaurio",
+        "en": "a dinosaur costume"
+      },
+      {
+        "es": "una tostadora",
+        "en": "a toaster"
+      },
+      {
+        "es": "una escoba",
+        "en": "a broom"
+      },
+      {
+        "es": "un carrito de supermercado",
+        "en": "a shopping cart"
+      },
+      {
+        "es": "una máquina de burbujas",
+        "en": "a bubble machine"
+      },
+      {
+        "es": "un sofá",
+        "en": "a couch"
+      }
+    ],
+    "kind": [
+      {
+        "es": "una fruta",
+        "en": "a fruit"
+      },
+      {
+        "es": "un instrumento musical",
+        "en": "a musical instrument"
+      },
+      {
+        "es": "una salsa",
+        "en": "a sauce"
+      },
+      {
+        "es": "un planeta",
+        "en": "a planet"
+      },
+      {
+        "es": "una herramienta",
+        "en": "a tool"
+      },
+      {
+        "es": "un postre",
+        "en": "a dessert"
+      },
+      {
+        "es": "un medio de transporte",
+        "en": "a means of transport"
+      },
+      {
+        "es": "una bebida",
+        "en": "a drink"
+      },
+      {
+        "es": "un zapato",
+        "en": "a shoe"
+      },
+      {
+        "es": "un mueble",
+        "en": "a piece of furniture"
+      },
+      {
+        "es": "un día de la semana",
+        "en": "a day of the week"
+      },
+      {
+        "es": "un género de película",
+        "en": "a movie genre"
+      }
+    ],
+    "job": [
+      {
+        "es": "chef de un restaurante elegante",
+        "en": "the chef at a fancy restaurant"
+      },
+      {
+        "es": "piloto de avión",
+        "en": "an airplane pilot"
+      },
+      {
+        "es": "guía de turismo",
+        "en": "a tour guide"
+      },
+      {
+        "es": "docente de kínder",
+        "en": "a kindergarten teacher"
+      },
+      {
+        "es": "detective",
+        "en": "a detective"
+      },
+      {
+        "es": "DJ de una boda",
+        "en": "a wedding DJ"
+      },
+      {
+        "es": "árbitro de fútbol",
+        "en": "a soccer referee"
+      },
+      {
+        "es": "astronauta",
+        "en": "an astronaut"
+      },
+      {
+        "es": "comentarista deportivo",
+        "en": "a sports commentator"
+      },
+      {
+        "es": "entrenador de gansos",
+        "en": "a goose trainer"
+      }
+    ],
+    "favorite": [
+      {
+        "es": "mi desayuno ideal",
+        "en": "my ideal breakfast"
+      },
+      {
+        "es": "mi sándwich perfecto",
+        "en": "my perfect sandwich"
+      },
+      {
+        "es": "mi domingo perfecto",
+        "en": "my perfect Sunday"
+      },
+      {
+        "es": "mi plan ideal para un viernes",
+        "en": "my ideal Friday plan"
+      },
+      {
+        "es": "mi fruta favorita",
+        "en": "my favorite fruit"
+      },
+      {
+        "es": "mi juego favorito de la infancia",
+        "en": "my favorite childhood game"
+      },
+      {
+        "es": "mi dulce favorito",
+        "en": "my favorite candy"
+      },
+      {
+        "es": "mi sopa favorita",
+        "en": "my favorite soup"
+      },
+      {
+        "es": "mi feriado favorito",
+        "en": "my favorite holiday"
+      },
+      {
+        "es": "mi dibujo animado favorito",
+        "en": "my favorite cartoon"
+      }
+    ],
+    "activity": [
+      {
+        "es": "madrugar",
+        "en": "getting up early"
+      },
+      {
+        "es": "bailar",
+        "en": "dancing"
+      },
+      {
+        "es": "cocinar",
+        "en": "cooking"
+      },
+      {
+        "es": "la comida picante",
+        "en": "spicy food"
+      },
+      {
+        "es": "hablar por teléfono",
+        "en": "talking on the phone"
+      },
+      {
+        "es": "acampar",
+        "en": "camping"
+      },
+      {
+        "es": "el karaoke",
+        "en": "karaoke"
+      },
+      {
+        "es": "ir de compras",
+        "en": "shopping"
+      },
+      {
+        "es": "el frío",
+        "en": "cold weather"
+      },
+      {
+        "es": "las películas de terror",
+        "en": "horror movies"
+      },
+      {
+        "es": "las sorpresas",
+        "en": "surprises"
+      },
+      {
+        "es": "limpiar la casa",
+        "en": "cleaning the house"
+      },
+      {
+        "es": "los lunes",
+        "en": "Mondays"
+      },
+      {
+        "es": "los viajes largos",
+        "en": "long trips"
+      }
+    ],
+    "topic": [
+      {
+        "es": "la comida",
+        "en": "food"
+      },
+      {
+        "es": "la lluvia",
+        "en": "rain"
+      },
+      {
+        "es": "la música",
+        "en": "music"
+      },
+      {
+        "es": "un viaje",
+        "en": "a trip"
+      },
+      {
+        "es": "un error",
+        "en": "a mistake"
+      },
+      {
+        "es": "un cumpleaños",
+        "en": "a birthday"
+      },
+      {
+        "es": "una foto",
+        "en": "a photo"
+      },
+      {
+        "es": "un susto",
+        "en": "a scare"
+      },
+      {
+        "es": "una carcajada",
+        "en": "a big laugh"
+      },
+      {
+        "es": "una despedida",
+        "en": "a goodbye"
+      }
+    ],
+    "value": [
+      {
+        "es": "la lealtad",
+        "en": "loyalty"
+      },
+      {
+        "es": "la libertad",
+        "en": "freedom"
+      },
+      {
+        "es": "el éxito",
+        "en": "success"
+      },
+      {
+        "es": "el perdón",
+        "en": "forgiveness"
+      },
+      {
+        "es": "el hogar",
+        "en": "home"
+      },
+      {
+        "es": "la valentía",
+        "en": "courage"
+      },
+      {
+        "es": "el descanso",
+        "en": "rest"
+      },
+      {
+        "es": "la confianza",
+        "en": "trust"
+      },
+      {
+        "es": "la alegría",
+        "en": "joy"
+      },
+      {
+        "es": "la familia",
+        "en": "family"
+      }
+    ]
+  },
+  "templates": [
+    {
+      "deck": "me",
+      "es": "¿Cuál es {favorite}?",
+      "en": "What is {favorite}?"
+    },
+    {
+      "deck": "me",
+      "es": "Del 1 al 10, ¿cuánto disfruto {activity}?",
+      "en": "From 1 to 10, how much do I enjoy {activity}?"
+    },
+    {
+      "deck": "me",
+      "es": "¿Qué disfruto más: {activity} o {activity}?",
+      "en": "Which do I enjoy more: {activity} or {activity}?"
+    },
+    {
+      "deck": "me",
+      "es": "¿Qué le pediría prestado a {friend} sin dudarlo?",
+      "en": "What would I borrow from {friend} without hesitating?"
+    },
+    {
+      "deck": "me",
+      "es": "¿En qué me parezco a {friend}?",
+      "en": "How am I like {friend}?"
+    },
+    {
+      "deck": "would",
+      "es": "Paso una noche en {place}. ¿Cómo termina?",
+      "en": "I spend a night {place}. How does it end?"
+    },
+    {
+      "deck": "would",
+      "es": "Paso una noche en {place} con {friend}. ¿Qué hacemos?",
+      "en": "I spend a night {place} with {friend}. What do we do?"
+    },
+    {
+      "deck": "would",
+      "es": "Encuentro {thing} en la puerta de mi casa. ¿Cuál es mi teoría?",
+      "en": "I find {thing} at my front door. What's my theory?"
+    },
+    {
+      "deck": "would",
+      "es": "{friend} me regala {thing}. ¿Qué hago?",
+      "en": "{friend} gives me {thing}. What do I do?"
+    },
+    {
+      "deck": "would",
+      "es": "Trabajo un día como {job}. ¿Qué sale mal?",
+      "en": "I work for a day as {job}. What goes wrong?"
+    },
+    {
+      "deck": "would",
+      "es": "Cambio de vida con {friend} por un día. ¿Qué es lo primero que hago?",
+      "en": "I swap lives with {friend} for a day. What's the first thing I do?"
+    },
+    {
+      "deck": "who",
+      "es": "¿Quién llegaría a una fiesta con {thing}?",
+      "en": "Who would show up at a party with {thing}?"
+    },
+    {
+      "deck": "who",
+      "es": "¿Quién haría amigos en {place}?",
+      "en": "Who would make friends {place}?"
+    },
+    {
+      "deck": "who",
+      "es": "¿Quién se perdería en {place}?",
+      "en": "Who would get lost {place}?"
+    },
+    {
+      "deck": "who",
+      "es": "¿Quién sería la persona ideal para trabajar como {job}?",
+      "en": "Who would be the ideal person to work as {job}?"
+    },
+    {
+      "deck": "who",
+      "es": "¿Quién duraría menos de una hora trabajando como {job}?",
+      "en": "Who would last less than an hour working as {job}?"
+    },
+    {
+      "deck": "who",
+      "es": "¿Quién conoce mejor a {friend}?",
+      "en": "Who knows {friend} best?"
+    },
+    {
+      "deck": "memories",
+      "es": "¿Cuál es mi recuerdo favorito con {friend}?",
+      "en": "What's my favorite memory with {friend}?"
+    },
+    {
+      "deck": "memories",
+      "es": "¿Qué fue lo primero que pensé de {friend}?",
+      "en": "What was the first thing I thought about {friend}?"
+    },
+    {
+      "deck": "memories",
+      "es": "¿Qué aventura me falta vivir con {friend}?",
+      "en": "What adventure do I still need to have with {friend}?"
+    },
+    {
+      "deck": "memories",
+      "es": "¿Qué frase de {friend} reconocería en cualquier lugar?",
+      "en": "Which of {friend}'s sayings would I recognize anywhere?"
+    },
+    {
+      "deck": "memories",
+      "es": "Si pienso en este grupo y en {topic}, ¿qué recuerdo me llega primero?",
+      "en": "If I think of this group and {topic}, which memory comes first?"
+    },
+    {
+      "deck": "heart",
+      "es": "¿Qué es lo que más admiro de {friend}?",
+      "en": "What do I admire most about {friend}?"
+    },
+    {
+      "deck": "heart",
+      "es": "¿Qué aprendí de {friend}?",
+      "en": "What have I learned from {friend}?"
+    },
+    {
+      "deck": "heart",
+      "es": "¿Qué le deseo a {friend} para el próximo año?",
+      "en": "What do I wish for {friend} in the coming year?"
+    },
+    {
+      "deck": "heart",
+      "es": "¿Qué significa para mí {value}?",
+      "en": "What does {value} mean to me?"
+    },
+    {
+      "deck": "heart",
+      "es": "¿En quién pienso cuando escucho hablar de {value}?",
+      "en": "Who do I think of when I hear about {value}?"
+    },
+    {
+      "deck": "silly",
+      "es": "Si yo fuera {kind}, ¿cuál sería?",
+      "en": "If I were {kind}, which one would I be?"
+    },
+    {
+      "deck": "silly",
+      "es": "Si {friend} fuera {kind}, ¿cuál sería según yo?",
+      "en": "If {friend} were {kind}, which one would it be, in my opinion?"
+    },
+    {
+      "deck": "silly",
+      "es": "¿Cómo usaría {thing} para salvar el mundo?",
+      "en": "How would I use {thing} to save the world?"
+    },
+    {
+      "deck": "silly",
+      "es": "Escribo una canción sobre {thing}. ¿Cómo se titula?",
+      "en": "I write a song about {thing}. What's it called?"
+    },
+    {
+      "deck": "silly",
+      "es": "¿Quién ganaría: yo con {thing} o {friend} con {thing}?",
+      "en": "Who would win: me with {thing} or {friend} with {thing}?"
+    },
+    {
+      "deck": "tale",
+      "es": "Algo que me pasó en {place}",
+      "en": "Something that happened to me {place}"
+    },
+    {
+      "deck": "tale",
+      "es": "Una historia mía con {thing}",
+      "en": "A story of mine with {thing}"
+    },
+    {
+      "deck": "tale",
+      "es": "Una historia mía sobre {topic}",
+      "en": "A story of mine about {topic}"
+    }
+  ]
+}

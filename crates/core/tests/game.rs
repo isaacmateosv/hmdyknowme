@@ -149,16 +149,65 @@ fn tale_keeps_the_secret_and_rewards_a_perfect_bluff() {
 fn cards_do_not_repeat_until_the_deck_runs_out() {
     let mut e = trio(&[DeckId::Me], None);
     let mut seen = HashSet::new();
-    for _ in 0..50 {
-        assert!(
-            seen.insert(ask(&go(&mut e, Action::Draw)).1),
-            "repetida antes de tiempo"
-        );
+    let mut fixed = 0;
+    while fixed < 50 {
+        let text = ask(&go(&mut e, Action::Draw)).1;
+        fixed += usize::from(cards::texts(Lang::Es, DeckId::Me).contains(&text));
+        assert!(seen.insert(text), "repetida antes de tiempo");
     }
-    assert!(
-        !seen.insert(ask(&go(&mut e, Action::Draw)).1),
-        "el mazo se vuelve a barajar"
-    );
+    assert!(seen.len() > 60, "las plantillas agregan variedad");
+    for _ in 0..1000 {
+        assert!(!ask(&go(&mut e, Action::Draw)).1.is_empty()); // nunca se acaba
+    }
+}
+
+#[test]
+fn made_cards_name_someone_else_and_translate() {
+    let mut e = table(&[DeckId::Heart], None, &["Ana", "Luis", "Sofi"]);
+    let mut named = 0;
+    for _ in 0..60 {
+        let text = ask(&go(&mut e, Action::Draw)).1;
+        assert!(
+            !text.contains("Ana"),
+            "quien lee no se nombra a sí mismo: {text}"
+        );
+        if text.contains("Luis") || text.contains("Sofi") {
+            named += 1;
+            let en = ask(&go(&mut e, Action::SetLang { lang: Lang::En })).1;
+            assert!(en != text && (en.contains("Luis") || en.contains("Sofi")));
+            go(&mut e, Action::SetLang { lang: Lang::Es });
+        }
+    }
+    assert!(named > 0);
+}
+
+#[test]
+fn packs_add_cards_without_losing_progress() {
+    let mut e = trio(&[DeckId::Me], None);
+    let card = |id, es: &str| ExtraCard {
+        id,
+        deck: DeckId::Me,
+        es: es.into(),
+        en: "x".into(),
+    };
+    assert_eq!(e.add_pack(vec![card(1, "uno"), card(2, "dos")]), 2);
+    assert_eq!(e.add_pack(vec![card(2, "dos mejor"), card(3, "tres")]), 1);
+    assert_eq!(e.view().decks[0].total, 53);
+    let seen: HashSet<_> = (0..200).map(|_| ask(&go(&mut e, Action::Draw)).1).collect();
+    for text in ["uno", "dos mejor", "tres"] {
+        assert!(seen.contains(text), "{text}");
+    }
+}
+
+#[test]
+fn own_cards_can_be_pasted_as_a_list() {
+    let mut e = Engine::seeded(Save::default(), 1);
+    let add = |text: &str| Action::AddOwn { text: text.into() };
+    e.dispatch(add("¿Uno?\n\n  ¿Dos?  \r\n¿Tres?")).unwrap();
+    e.dispatch(add("¿Dos?\n¿Cuatro?")).unwrap();
+    let texts: Vec<String> = e.view().own.into_iter().map(|c| c.text).collect();
+    assert_eq!(texts, ["¿Cuatro?", "¿Tres?", "¿Dos?", "¿Uno?"]);
+    assert_eq!(e.dispatch(add(" \n ")), Err(GameError::Empty));
 }
 
 #[test]
@@ -176,7 +225,11 @@ fn consecutive_cards_change_deck_when_possible() {
 #[test]
 fn language_changes_the_same_card() {
     let mut e = trio(&[DeckId::Me], None);
-    let es = ask(&go(&mut e, Action::Draw)).1;
+    let fixed = |t: &String| cards::texts(Lang::Es, DeckId::Me).contains(t);
+    let mut es = ask(&go(&mut e, Action::Draw)).1;
+    while !fixed(&es) {
+        es = ask(&go(&mut e, Action::Draw)).1;
+    }
     let en = ask(&go(&mut e, Action::SetLang { lang: Lang::En })).1;
     let at = |lang, t: &String| cards::texts(lang, DeckId::Me).iter().position(|x| x == t);
     assert_eq!(at(Lang::Es, &es).unwrap(), at(Lang::En, &en).unwrap());

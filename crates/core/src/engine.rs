@@ -1,14 +1,17 @@
 use crate::{
     cards::{texts, CardId, DeckId, Lang},
     state::*,
+    templates,
     view::View,
 };
-use rand::{rngs::StdRng, seq::IndexedRandom, SeedableRng};
+use rand::{rngs::StdRng, seq::IndexedRandom, RngExt, SeedableRng};
 use serde::{Deserialize, Serialize};
-use std::fmt;
+use std::{collections::HashSet, fmt};
 
 pub const MIN_PLAYERS: usize = 3;
 pub const MAX_PLAYERS: usize = 12;
+/// Proporción de cartas armadas al momento.
+const MADE_CARDS: f64 = 0.35;
 const MAX_NAME: usize = 16;
 const MAX_TITLE: usize = 60;
 const MAX_OWN_TEXT: usize = 160;
@@ -103,7 +106,7 @@ pub struct Engine {
 
 impl Engine {
     pub fn new(save: Save) -> Self {
-        Self::with_rng(save, StdRng::from_os_rng())
+        Self::with_rng(save, StdRng::from_rng(&mut rand::rng()))
     }
 
     /// Barajado reproducible, para pruebas.
@@ -209,20 +212,40 @@ impl Engine {
         }
     }
 
+    /// Una carta por línea, para poder pegar una lista completa.
     fn add_own(&mut self, text: &str) -> Result {
-        let text = clip(text, MAX_OWN_TEXT);
-        if text.is_empty() {
+        let mut lines: Vec<String> = text.lines().map(|l| clip(l, MAX_OWN_TEXT)).collect();
+        let mut seen = HashSet::new();
+        lines.retain(|l| !l.is_empty() && seen.insert(l.clone()));
+        if lines.is_empty() {
             return Err(GameError::Empty);
         }
-        if self.save.own.len() >= MAX_OWN_CARDS {
+        lines.retain(|l| !self.save.own.iter().any(|c| c.text == *l));
+        if self.save.own.len() + lines.len() > MAX_OWN_CARDS {
             return Err(GameError::TooManyCards);
         }
-        let id = self.next_id();
-        self.save.own.insert(0, OwnCard { id, text });
+        for text in lines {
+            let id = self.next_id();
+            self.save.own.insert(0, OwnCard { id, text });
+        }
         if !self.save.decks.contains(&DeckId::Own) {
             self.save.decks.push(DeckId::Own);
         }
         Ok(())
+    }
+
+    /// Suma las cartas de un paquete ya validado. Las que existían se corrigen
+    /// y ninguna se borra. Devuelve cuántas son nuevas.
+    pub fn add_pack(&mut self, pack: Vec<ExtraCard>) -> usize {
+        let before = self.save.extra.len();
+        for card in pack {
+            match self.save.extra.iter_mut().find(|c| c.id == card.id) {
+                // El mazo no cambia: forma parte de la identidad de la carta
+                Some(old) => (old.es, old.en) = (card.es, card.en),
+                None => self.save.extra.push(card),
+            }
+        }
+        self.save.extra.len() - before
     }
 
     fn delete_own(&mut self, id: u64) {
@@ -280,10 +303,23 @@ impl Engine {
                 .iter()
                 .find(|c| c.id == own)
                 .map(|c| c.text.clone()),
-            CardId::BuiltIn(..) => None,
+            _ => None,
+        };
+        let friend = match id {
+            CardId::Made(_, template, ..) if templates::names_someone(template) => {
+                let game = self.save.game.as_ref().ok_or(GameError::NotNow)?;
+                let reader = game.reader().id;
+                let others: Vec<&Player> = game.active().filter(|p| p.id != reader).collect();
+                others.choose(&mut self.rng).map(|p| p.name.clone())
+            }
+            _ => None,
         };
         self.game()?.phase = Phase::Ask {
-            card: Card { id, own_text },
+            card: Card {
+                id,
+                own_text,
+                friend,
+            },
             stage: Stage::first_for(id.deck()),
             selected: vec![],
         };
@@ -293,44 +329,35 @@ impl Engine {
     /// Elige primero el mazo y luego la carta, para que ninguno domine por
     /// tamaño. Las anécdotas pesan el doble y se evita repetir mazo seguido.
     fn pick(&mut self, current: Option<CardId>) -> CardId {
-        let mut pools = self.pools(|id| !self.save.used.contains(&id));
-        if pools.is_empty() {
-            self.save.used.clear();
-            pools = self.pools(|id| Some(id) != current);
+        let mut decks = self.save.decks.clone();
+        decks.retain(|d| !deck_cards(&self.save, *d).is_empty());
+        if decks.is_empty() {
+            decks.push(DeckId::Me);
         }
-        if pools.is_empty() {
-            pools = self.pools(|_| true); // una sola carta en total
-        }
-        if let Some(current) = current {
-            if pools.iter().any(|p| p[0].deck() != current.deck()) {
-                pools.retain(|p| p[0].deck() != current.deck());
+        if let Some(last) = current.map(CardId::deck) {
+            if decks.iter().any(|d| *d != last) {
+                decks.retain(|d| *d != last);
             }
         }
-        let pool = pools
-            .choose_weighted(&mut self.rng, |p| {
-                if p[0].deck() == DeckId::Tale {
-                    2
-                } else {
-                    1
-                }
-            })
-            .expect("siempre hay un mazo con cartas");
-        *pool
-            .choose(&mut self.rng)
-            .expect("los mazos vacíos se descartan")
-    }
-
-    fn pools(&self, keep: impl Fn(CardId) -> bool) -> Vec<Vec<CardId>> {
-        let decks = self.save.decks.iter();
-        decks
-            .map(|deck| {
-                deck_cards(&self.save, *deck)
-                    .into_iter()
-                    .filter(|id| keep(*id))
-                    .collect()
-            })
-            .filter(|pool: &Vec<_>| !pool.is_empty())
-            .collect()
+        let weight = |d: &DeckId| if *d == DeckId::Tale { 2 } else { 1 };
+        let deck = *decks
+            .choose_weighted(&mut self.rng, weight)
+            .expect("hay al menos un mazo");
+        if self.rng.random_bool(MADE_CARDS) {
+            if let Some(id) = templates::pick(deck, &self.save.used, &mut self.rng) {
+                return id;
+            }
+        }
+        let cards = deck_cards(&self.save, deck);
+        let mut fresh = cards.clone();
+        fresh.retain(|id| !self.save.used.contains(id));
+        if fresh.is_empty() {
+            // Mazo terminado: se vuelve a barajar solo ese
+            self.save.used.retain(|id| id.deck() != deck);
+            fresh = cards.clone();
+            fresh.retain(|id| Some(*id) != current);
+        }
+        *fresh.choose(&mut self.rng).unwrap_or(&cards[0]) // un mazo de una sola carta
     }
 
     fn toggle_winner(&mut self, player: usize) -> Result {
@@ -519,12 +546,13 @@ fn advance(game: &mut Game) {
 
 pub(crate) fn deck_cards(save: &Save, deck: DeckId) -> Vec<CardId> {
     if deck == DeckId::Own {
-        save.own.iter().map(|c| CardId::Own(c.id)).collect()
-    } else {
-        (0..texts(Lang::Es, deck).len())
-            .map(|i| CardId::BuiltIn(deck, i))
-            .collect()
+        return save.own.iter().map(|c| CardId::Own(c.id)).collect();
     }
+    let extra = save.extra.iter().filter(|c| c.deck == deck);
+    (0..texts(Lang::Es, deck).len())
+        .map(|i| CardId::BuiltIn(deck, i))
+        .chain(extra.map(|c| CardId::Extra(deck, c.id)))
+        .collect()
 }
 
 fn clip(text: &str, max: usize) -> String {

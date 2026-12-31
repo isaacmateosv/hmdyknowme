@@ -1,3 +1,4 @@
+mod download;
 mod storage;
 
 use cmc_core::{Action, Engine, GameError, View};
@@ -16,6 +17,13 @@ impl App {
     fn engine(&self) -> MutexGuard<'_, Engine> {
         self.engine.lock().unwrap_or_else(PoisonError::into_inner)
     }
+
+    /// Si el disco falla, la partida sigue en memoria.
+    fn persist(&self, engine: &Engine) {
+        if let Err(error) = storage::write(&self.path, engine.save()) {
+            eprintln!("no se pudo guardar la partida: {error}");
+        }
+    }
 }
 
 #[tauri::command]
@@ -27,11 +35,29 @@ fn load(app: State<App>) -> View {
 fn dispatch(app: State<App>, action: Action) -> Result<View, GameError> {
     let mut engine = app.engine();
     let view = engine.dispatch(action)?;
-    // Si el disco falla, la partida sigue en memoria
-    if let Err(error) = storage::write(&app.path, engine.save()) {
-        eprintln!("no se pudo guardar la partida: {error}");
-    }
+    app.persist(&engine);
     Ok(view)
+}
+
+#[derive(serde::Serialize)]
+struct Updated {
+    view: View,
+    added: usize,
+}
+
+/// Única conexión de la app: solo ocurre cuando alguien toca el botón.
+#[tauri::command]
+async fn update_cards(app: State<'_, App>) -> Result<Updated, String> {
+    let pack = tauri::async_runtime::spawn_blocking(download::pack)
+        .await
+        .map_err(|e| e.to_string())??;
+    let mut engine = app.engine();
+    let added = engine.add_pack(pack);
+    app.persist(&engine);
+    Ok(Updated {
+        view: engine.view(),
+        added,
+    })
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -44,7 +70,7 @@ pub fn run() {
             app.manage(App { engine, path });
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![load, dispatch])
+        .invoke_handler(tauri::generate_handler![load, dispatch, update_cards])
         .run(tauri::generate_context!())
         .expect("no se pudo iniciar la aplicación");
 }

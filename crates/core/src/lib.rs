@@ -5,10 +5,12 @@
 
 pub mod cards;
 mod engine;
+pub mod packs;
 mod state;
+pub mod templates;
 mod view;
 
 pub use cards::{CardId, DeckId, Lang};
 pub use engine::{Action, Engine, GameError, MAX_PLAYERS, MIN_PLAYERS};
-pub use state::{Outcome, Save, SAVE_VERSION};
+pub use state::{ExtraCard, Outcome, Save, SAVE_VERSION};
 pub use view::{GameView, PhaseView, StageName, View};

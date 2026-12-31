@@ -107,6 +107,24 @@ $('decks').onclick = async e => {
   home();
   $('decks').querySelector(`[data-d=${deck}]`).focus({ preventScroll: true });
 };
+$('update').onclick = async () => {
+  $('update').disabled = true;
+  $('umsg').textContent = t('updating');
+  let message;
+  try {
+    // En la misma cola que las acciones, para no pisar una vista más reciente
+    const done = await (queue = queue.then(() => invoke('update_cards')));
+    V = done.view;
+    message = done.added ? t('updated', done.added) : t('upToDate');
+    home();
+  } catch (error) {
+    console.warn(error);
+    queue = Promise.resolve();
+    message = t('noUpdate');
+  }
+  $('umsg').textContent = message;
+  $('update').disabled = false;
+};
 $('goal').onclick = async e => {
   const g = e.target.closest('button')?.dataset.g;
   if (!g) return;
@@ -256,7 +274,7 @@ async function copyAlbum() {
   }
 }
 function ownBox() {
-  open(`<h2>${t('ownT')}</h2><p>${t('ownNote')}</p><form id="ownf"><textarea id="oq" rows="3" maxlength="160" placeholder="${t('ownPh')}" aria-label="${t('ownAdd')}"></textarea><button class="dk">${t('ownAdd')}</button></form>
+  open(`<h2>${t('ownT')}</h2><p>${t('ownNote')}</p><form id="ownf"><textarea id="oq" rows="4" placeholder="${t('ownPh')}" aria-label="${t('ownAdd')}"></textarea><button class="dk">${t('ownAdd')}</button></form>
     <ul>${V.own.map(o => `<li><span>${esc(o.text)}</span><button class="ln" data-own="${o.id}">${t('del')}</button></li>`).join('')}</ul>`);
 }
 

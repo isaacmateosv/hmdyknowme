@@ -6,17 +6,18 @@ Un juego de cartas para amigos que se conocen hace años. Un solo dispositivo pa
 
 <p><img src="docs/turno.png" width="260" alt="Pantalla de turno: es el turno de Luis"> <img src="docs/anecdota.png" width="260" alt="Carta ¿Verdad o cuento? con las opciones Contaré la verdad y Voy a inventar"></p>
 
-- 350 cartas en siete mazos, más las que escriba tu grupo.
+- 350 cartas escritas en siete mazos, y cientos más que se arman al momento con los nombres de quienes juegan.
+- Cartas nuevas desde este repositorio, sin reinstalar, y las que escriba o pegue tu grupo.
 - **¿Verdad o cuento?** Cuentas una anécdota real o inventada y el grupo vota. Si engañas a todos, la carta es tuya.
 - Al final se ve quién conoce más a quién y se elige la anécdota de la noche.
-- Sin cuentas, sin anuncios y sin conexiones de red. Todo se guarda en tu dispositivo.
+- Sin cuentas ni anuncios. Todo se guarda en tu dispositivo, y la app solo se conecta si tocas **Buscar cartas nuevas**.
 
 ## Plataformas
 
 | Plataforma | Cómo se obtiene |
 | --- | --- |
-| Windows, macOS, Linux | Flujo **Instaladores** en Actions, o `npx tauri build` |
-| Android (arm64) | Flujo **Instaladores** (APK de prueba), o `npx tauri android build` |
+| Windows, macOS, Linux | [Releases](https://github.com/isaacmateosv/hmdyknowme/releases), o `npx tauri build` |
+| Android (arm64) | [Releases](https://github.com/isaacmateosv/hmdyknowme/releases) (APK de prueba), o `npx tauri android build` |
 | iPhone y iPad | Se compila en una Mac con Xcode, ver abajo |
 
 Los instaladores no llevan firma comercial. Windows y macOS avisarán la primera vez que se abran.
@@ -56,9 +57,17 @@ ui            HTML, CSS y JavaScript sin framework. Solo dibuja lo que envía el
 
 La interfaz envía una acción (`draw`, `give`, `undo`…), el núcleo valida, cambia el estado y devuelve una vista completa. Las reglas viven en un solo lugar y se prueban sin abrir ventanas.
 
-La ventana trabaja con lo mínimo: política CSP sin código en línea ni hosts externos, y un único permiso del sistema, escribir en el portapapeles.
+La ventana trabaja con lo mínimo: política CSP sin código en línea ni hosts externos, y un único permiso del sistema, escribir en el portapapeles. La descarga de cartas la hace Rust, a una sola dirección HTTPS, con límite de tamaño y validación completa antes de guardar.
 
-Para agregar cartas, edita `crates/core/cards/es.json` y `en.json` en el mismo orden. Agrégalas al final de cada mazo, porque las partidas guardadas identifican cada carta por su posición.
+## Agregar cartas
+
+| Dónde | Qué es | Cómo llega |
+| --- | --- | --- |
+| `packs/cards.json` | Cartas sueltas en español e inglés, cada una con un `id` nuevo | Al instante, con **Buscar cartas nuevas** |
+| `crates/core/cards/templates.json` | Plantillas con huecos (`{place}`, `{thing}`, `{friend}`…) | Con la siguiente versión |
+| `crates/core/cards/es.json` y `en.json` | Las 350 cartas de base, en el mismo orden | Con la siguiente versión |
+
+En los dos últimos, agrega siempre al final: las partidas guardadas identifican cada carta por su posición. `cargo test` revisa que nada esté repetido, vacío o sin traducir.
 
 ## Licencia
 
@@ -68,7 +77,7 @@ Por esa restricción el proyecto es de código disponible (*source-available*) y
 
 ## English
 
-A pass-the-phone party game: read your card, hear everyone's answers and give the card to whoever knows you best. It has 350 cards in seven decks, works offline and keeps all data on your device. Switch language with the ES/EN button.
+A pass-the-phone party game: read your card, hear everyone's answers and give the card to whoever knows you best. It has 350 written cards in seven decks plus hundreds put together on the spot with your players' names, works offline and keeps all data on your device. It only connects if you tap **Check for new cards**. Switch language with the ES/EN button.
 
 Rules live in a pure Rust crate (`crates/core`), wrapped by Tauri 2 for Windows, macOS, Linux, Android and iOS. Run it with `npm ci && npx tauri dev`.
 

@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "cards": [
+    {
+      "id": 1,
+      "deck": "me",
+      "es": "¿Qué hábito quiero dejar este año?",
+      "en": "Which habit do I want to quit this year?"
+    },
+    {
+      "id": 2,
+      "deck": "me",
+      "es": "¿Cuál es la foto que tengo de fondo en el celular?",
+      "en": "What's the wallpaper on my phone?"
+    },
+    {
+      "id": 3,
+      "deck": "me",
+      "es": "¿Qué palabra escribo mal casi siempre?",
+      "en": "Which word do I almost always misspell?"
+    },
+    {
+      "id": 4,
+      "deck": "me",
+      "es": "¿Cuál es mi canción del año?",
+      "en": "What's my song of the year?"
+    },
+    {
+      "id": 5,
+      "deck": "would",
+      "es": "Me dejan elegir la música de toda la fiesta. ¿Con qué canción empiezo?",
+      "en": "I get to choose the music for the whole party. Which song do I start with?"
+    },
+    {
+      "id": 6,
+      "deck": "would",
+      "es": "Encuentro una carta que me escribí hace diez años. ¿Qué dice?",
+      "en": "I find a letter I wrote myself ten years ago. What does it say?"
+    },
+    {
+      "id": 7,
+      "deck": "would",
+      "es": "Tengo una hora extra cada día. ¿En qué la uso?",
+      "en": "I get one extra hour every day. How do I use it?"
+    },
+    {
+      "id": 8,
+      "deck": "would",
+      "es": "Tengo que organizar el próximo viaje del grupo. ¿A dónde vamos?",
+      "en": "I'm in charge of the group's next trip. Where do we go?"
+    },
+    {
+      "id": 9,
+      "deck": "who",
+      "es": "¿Quién cumpliría primero sus propósitos de año nuevo?",
+      "en": "Who would be the first to keep their New Year's resolutions?"
+    },
+    {
+      "id": 10,
+      "deck": "who",
+      "es": "¿Quién olvidaría sus propósitos antes de que termine enero?",
+      "en": "Who would forget their resolutions before January ends?"
+    },
+    {
+      "id": 11,
+      "deck": "who",
+      "es": "¿Quién ganaría un concurso de quedarse quieto?",
+      "en": "Who would win a contest of standing still?"
+    },
+    {
+      "id": 12,
+      "deck": "who",
+      "es": "¿Quién escribiría las mejores reseñas de restaurantes?",
+      "en": "Who would write the best restaurant reviews?"
+    },
+    {
+      "id": 13,
+      "deck": "memories",
+      "es": "¿Cuál fue el mejor momento del grupo este año?",
+      "en": "What was the group's best moment this year?"
+    },
+    {
+      "id": 14,
+      "deck": "memories",
+      "es": "¿Qué foto resume mejor nuestro año?",
+      "en": "Which photo best sums up our year?"
+    },
+    {
+      "id": 15,
+      "deck": "memories",
+      "es": "¿Qué plan cancelado todavía me duele?",
+      "en": "Which canceled plan still hurts?"
+    },
+    {
+      "id": 16,
+      "deck": "memories",
+      "es": "¿Qué comida del grupo volvería a repetir?",
+      "en": "Which meal with the group would I have again?"
+    },
+    {
+      "id": 17,
+      "deck": "heart",
+      "es": "¿Qué quiero agradecer de este año?",
+      "en": "What do I want to give thanks for this year?"
+    },
+    {
+      "id": 18,
+      "deck": "heart",
+      "es": "¿Qué me gustaría soltar antes de empezar un año nuevo?",
+      "en": "What would I like to let go of before a new year begins?"
+    },
+    {
+      "id": 19,
+      "deck": "heart",
+      "es": "¿Qué me dio esperanza últimamente?",
+      "en": "What has given me hope lately?"
+    },
+    {
+      "id": 20,
+      "deck": "heart",
+      "es": "¿Qué pregunta me gustaría que me hicieran más?",
+      "en": "What question do I wish people asked me more?"
+    },
+    {
+      "id": 21,
+      "deck": "silly",
+      "es": "Si este año fuera una comida, ¿cuál sería?",
+      "en": "If this year were a food, which one would it be?"
+    },
+    {
+      "id": 22,
+      "deck": "silly",
+      "es": "Si yo fuera un fuego artificial, ¿qué forma haría?",
+      "en": "If I were a firework, what shape would I make?"
+    },
+    {
+      "id": 23,
+      "deck": "silly",
+      "es": "¿Qué propósito absurdo de año nuevo sí cumpliría?",
+      "en": "Which absurd New Year's resolution would I actually keep?"
+    },
+    {
+      "id": 24,
+      "deck": "silly",
+      "es": "Si mi celular escribiera un diario, ¿cómo empezaría?",
+      "en": "If my phone kept a diary, how would it begin?"
+    },
+    {
+      "id": 25,
+      "deck": "tale",
+      "es": "Una noche de fin de año que no olvido",
+      "en": "A New Year's Eve I can't forget"
+    },
+    {
+      "id": 26,
+      "deck": "tale",
+      "es": "La vez que casi pierdo un vuelo o un bus",
+      "en": "The time I almost missed a flight or a bus"
+    },
+    {
+      "id": 27,
+      "deck": "tale",
+      "es": "Una promesa que no pude cumplir",
+      "en": "A promise I couldn't keep"
+    },
+    {
+      "id": 28,
+      "deck": "tale",
+      "es": "La mejor noticia que he recibido por teléfono",
+      "en": "The best news I've ever gotten over the phone"
+    }
+  ]
+}

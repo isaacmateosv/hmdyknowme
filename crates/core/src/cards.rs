@@ -44,12 +44,16 @@ impl DeckId {
 pub enum CardId {
     BuiltIn(DeckId, usize),
     Own(u64),
+    /// Carta descargada del repositorio.
+    Extra(DeckId, u64),
+    /// Carta armada con una plantilla y sus dos piezas (ver `templates`).
+    Made(DeckId, usize, usize, usize),
 }
 
 impl CardId {
     pub fn deck(self) -> DeckId {
         match self {
-            CardId::BuiltIn(deck, _) => deck,
+            CardId::BuiltIn(deck, _) | CardId::Extra(deck, _) | CardId::Made(deck, ..) => deck,
             CardId::Own(_) => DeckId::Own,
         }
     }

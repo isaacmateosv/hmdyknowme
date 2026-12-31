@@ -4,6 +4,7 @@ use crate::{
     cards::{texts, CardId, DeckId, Lang},
     engine::deck_cards,
     state::*,
+    templates,
 };
 use serde::Serialize;
 
@@ -126,10 +127,7 @@ impl View {
         };
         let tales = save.tales.iter().map(|t| TaleView {
             id: t.id,
-            title: t
-                .title
-                .clone()
-                .unwrap_or_else(|| card_text(save.lang, &t.card)),
+            title: t.title.clone().unwrap_or_else(|| card_text(save, &t.card)),
             by: t.by.clone(),
             truth: t.truth,
             favorite: t.favorite,
@@ -142,23 +140,34 @@ impl View {
             decks: decks.collect(),
             own: save.own.clone(),
             tales: tales.collect(),
-            game: save
-                .game
-                .as_ref()
-                .map(|g| game_view(g, save.lang, can_undo)),
+            game: save.game.as_ref().map(|g| game_view(g, save, can_undo)),
         }
     }
 }
 
-fn card_text(lang: Lang, card: &Card) -> String {
+fn card_text(save: &Save, card: &Card) -> String {
     match card.id {
-        CardId::BuiltIn(deck, i) => texts(lang, deck).get(i).cloned(),
+        CardId::BuiltIn(deck, i) => texts(save.lang, deck).get(i).cloned(),
+        CardId::Extra(_, id) => save
+            .extra
+            .iter()
+            .find(|c| c.id == id)
+            .map(|c| match save.lang {
+                Lang::Es => c.es.clone(),
+                Lang::En => c.en.clone(),
+            }),
+        CardId::Made(_, template, a, b) => templates::text(
+            save.lang,
+            template,
+            [a, b],
+            card.friend.as_deref().unwrap_or("?"),
+        ),
         CardId::Own(_) => card.own_text.clone(),
     }
     .unwrap_or_default()
 }
 
-fn game_view(game: &Game, lang: Lang, can_undo: bool) -> GameView {
+fn game_view(game: &Game, save: &Save, can_undo: bool) -> GameView {
     let players: Vec<PlayerView> = game
         .players
         .iter()
@@ -167,7 +176,7 @@ fn game_view(game: &Game, lang: Lang, can_undo: bool) -> GameView {
             let cards: Vec<_> = won
                 .map(|r| WonCard {
                     deck: r.card.id.deck(),
-                    text: card_text(lang, &r.card),
+                    text: card_text(save, &r.card),
                     reader: r.reader,
                 })
                 .collect();
@@ -206,7 +215,7 @@ fn game_view(game: &Game, lang: Lang, can_undo: bool) -> GameView {
             };
             PhaseView::Ask {
                 deck: card.id.deck(),
-                text: card_text(lang, card),
+                text: card_text(save, card),
                 stage,
                 selected: selected.clone(),
                 truth,
